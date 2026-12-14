@@ -1,1 +1,13 @@
+# Local environment
 .env
+.env.*
+
+# Editors and operating systems
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python cache (for possible future leaderboard work)
+__pycache__/
+*.py[cod]
+.venv/

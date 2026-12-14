@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DHUUSO — survive the night</title>
+<meta name="theme-color" content="#05060a">
+<meta name="description" content="BLUESTAIN: a bilingual horror story and zombie survival game.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/bluestane.svg" as="image" type="image/svg+xml">
+<title>BLUESTAIN — survive the night</title>
+<link rel="stylesheet" href="styles/enhancements.css">
+<link rel="stylesheet" href="styles/cinematic.css">
 <style>
   :root {
     --blood: #b3121b;
@@ -318,6 +324,7 @@
     margin: 0 auto;
     border-radius: 46% 54% 52% 48% / 58% 46% 54% 42%;
     background:
+      url("assets/bluestane.svg") center / cover no-repeat,
       radial-gradient(circle at 32% 42%, #ffe9a8 0 7%, transparent 8%),
       radial-gradient(circle at 68% 42%, #ffe9a8 0 7%, transparent 8%),
       radial-gradient(circle at 32% 42%, #1a0003 0 3.2%, transparent 3.6%),
@@ -380,6 +387,83 @@
   @media (prefers-reduced-motion: reduce) {
     .fog, .moon { animation: none !important; }
   }
+
+  @media (pointer: coarse) {
+    .game-toolbar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      display: flex;
+      gap: 8px;
+    }
+
+    .pause-btn {
+      background: rgba(0, 0, 0, .6);
+      border: 1px solid rgba(255, 43, 61, .7);
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+
+    .pause-btn:hover {
+      background: rgba(179, 18, 27, .28);
+      transform: scale(1.05);
+    }
+
+    .pause-btn:active {
+      transform: scale(0.95);
+    }
+
+    .controls {
+      display: none;
+    }
+  }
+
+  @media (pointer: fine) {
+    .touch-controls {
+      display: none;
+    }
+  }
+
+  .touch-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+    pointer-events: all;
+  }
+
+  .touch-btn {
+    background: rgba(0, 0, 0, .6);
+    border: 1px solid rgba(255, 43, 61, .7);
+    color: #fff;
+    font-size: 1.2rem;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .touch-btn:hover {
+    background: rgba(179, 18, 27, .28);
+    transform: scale(1.05);
+  }
+
+  .touch-btn:active {
+    transform: scale(0.95);
+  }
+
+  .site-links { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:24px; }
+  .site-links a { min-height:44px; display:inline-grid; place-items:center; padding:10px 16px; border:1px solid rgba(238,226,208,.14); border-radius:999px; color:var(--bone); text-decoration:none; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+  .site-links a:first-child { border-color:rgba(255,52,72,.68); background:rgba(179,18,27,.18); }
+  .site-links a:hover { border-color:var(--blood-bright); }
 </style>
 </head>
 <body>
@@ -390,8 +474,13 @@
 
 <main class="wrap">
   <header>
-    <h1>DHUUSO</h1>
+    <h1>BLUESTAIN</h1>
     <p class="subtitle">five lanterns · one gate · one night</p>
+    <nav class="site-links" aria-label="Primary navigation">
+      <a href="game.html">Enter the game</a>
+      <a href="levels.html">Endless levels</a>
+      <a href="story.html">Read the story</a>
+    </nav>
   </header>
 
   <section class="game">
@@ -405,13 +494,23 @@
         <span>best <b id="hud-best">0</b></span>
       </div>
 
+      <div class="game-toolbar">
+        <button class="pause-btn" id="pause-btn" type="button" aria-label="Pause the game">II</button>
+      </div>
+
       <div class="panel" id="panel">
-        <h2 id="panel-title">THE GRAVEYARD OF DHUUSO</h2>
+        <h2 id="panel-title">THE GRAVEYARD OF BLUESTAIN</h2>
         <p id="panel-text">Two zombies came back for round two. Collect five lanterns, then run for the east gate. Three breaths. Do not stop to listen.</p>
         <button class="btn" id="panel-btn">Enter the dark</button>
       </div>
     </div>
     <p class="controls">arrows / wasd to run · or drag on the dark</p>
+    <div class="touch-controls" aria-label="Touch movement controls">
+      <button class="touch-btn" type="button" data-key="ArrowUp" aria-label="Move up">▲</button>
+      <button class="touch-btn" type="button" data-key="ArrowLeft" aria-label="Move left">◀</button>
+      <button class="touch-btn" type="button" data-key="ArrowDown" aria-label="Move down">▼</button>
+      <button class="touch-btn" type="button" data-key="ArrowRight" aria-label="Move right">▶</button>
+    </div>
   </section>
 
   <section class="story">
@@ -419,7 +518,7 @@
 
     <div class="story-en" lang="en">
       <div class="chapter">
-        <p>hey it's zombiestory. It was a dark night in the little town of Dhuuso, and there were two zombies lurking in the dark. Then one jumped on you. <strong>BOOOOO!</strong></p>
+        <p>hey it's zombiestory. It was a dark night in BLUESTAIN, and there were two zombies lurking in the dark. Then one jumped on you. <strong>BOOOOO!</strong></p>
         <p>A zombie jumped on you in the grave and you ran like your life was on the line. But you survived that night. Then the moon went dark, and the zombies came back for round two.</p>
       </div>
 
@@ -429,14 +528,14 @@
         <li>Zombies cannot run uphill. If you are on flat ground, find a hill.</li>
         <li>A lantern keeps them slow. Five lanterns keep them out.</li>
         <li>When the moon goes dark, the old gate opens for one minute.</li>
-        <li>If the Small One laughs, you are already too close.</li>
+        <li>If Bluestane laughs, you are already too close.</li>
         <li>Never say "it is only a story." They hear that. They love that.</li>
       </ul>
     </div>
 
     <div class="story-so" lang="so" hidden>
       <div class="chapter">
-        <p>haye waa sheeko-zombi. Waxay ahayd habeen mugdi ah magaalada yar ee Dhuuso, waxaana mugdiga ku dhex qarsoomay laba zombi. Kadib mid baa kugu booday. <strong>BOOOOO!</strong></p>
+        <p>haye waa sheeko-zombi. Waxay ahayd habeen mugdi ah magaalada yar ee BLUESTAIN, waxaana mugdiga ku dhex qarsoomay laba zombi. Kadib mid baa kugu booday. <strong>BOOOOO!</strong></p>
         <p>Zombi baa kugu booday qabriga, adiguna waad carartay sidii naftaadu khatar ugu jirto. Laakiin habeenkaas waad ka badbaaday. Kadib dayaxii wuu madoobaaday, zombiyadiina way soo noqdeen wareeg labaad.</p>
       </div>
 
@@ -446,12 +545,12 @@
         <li>Zombiyadu ma carari karaan kor u kaca.</li>
         <li>Faynuus waxay ka dhigtaa iyaga gaabis. Shan faynuus ayaa ka celiya.</li>
         <li>Marka dayaxu madoobaado, albaabka duugga ah wuu furmaa.</li>
-        <li>Haddii kan yar qoslo, aad baad ugu dhowdahay.</li>
+        <li>Haddii Bluestane qoslo, aad baad ugu dhowdahay.</li>
         <li>Marnaba ha dhihin "waa sheeko uun."</li>
       </ul>
     </div>
 
-    <a class="more" href="zombiestory.md">Read the whole night →</a>
+    <a class="more" href="story.html">Read the whole night →</a>
 
     <div class="lang-switch" role="group" aria-label="Language">
       <button id="btn-en" aria-pressed="true">English</button>
@@ -460,7 +559,7 @@
   </section>
 </main>
 
-<footer>keep a light on · dhuuso</footer>
+<footer>keep a light on · bluestain</footer>
 
 <div id="scare" role="dialog" aria-modal="true" aria-label="Jump scare">
   <div>
@@ -524,11 +623,11 @@
   var keys = Object.create(null);
   var pointer = { active: false, x: 0, y: 0 };
 
-  var state = "menu";      // menu | playing | dead | won
+  var state = "menu";      // menu | playing | paused | dead | won
   var player, zombies, lanterns, parts, picked, elapsed, shake, best, whisperTimer, spawnTimer;
   var lastTime = 0;
 
-  best = Number(localStorage.getItem("dhuuso-best") || 0);
+  best = Number(localStorage.getItem("bluestain-best") || 0);
 
   var hudHp = document.getElementById("hud-hp");
   var hudLan = document.getElementById("hud-lanterns");
@@ -657,6 +756,23 @@
     audio();
   }
 
+  function pauseGame() {
+    if (state !== "playing") return;
+    state = "paused";
+    pointer.active = false;
+    panel.hidden = false;
+    panelTitle.textContent = "THE NIGHT IS WAITING";
+    panelText.textContent = "The graveyard is paused. Breathe, listen, and continue when you are ready.";
+    panelBtn.textContent = "Continue the night";
+  }
+
+  function resumeGame() {
+    if (state !== "paused") return;
+    state = "playing";
+    panel.hidden = true;
+    lastTime = performance.now();
+  }
+
   function updateHud() {
     var full = Math.max(0, player ? player.hp : 0);
     var empty = 3 - full;
@@ -677,14 +793,14 @@
     var s = score();
     if (s > best) {
       best = s;
-      localStorage.setItem("dhuuso-best", String(best));
+      localStorage.setItem("bluestain-best", String(best));
     }
     updateHud();
     panel.hidden = false;
     panelTitle.textContent = won ? "YOU GOT OUT" : "THE NIGHT GOT YOU";
     panelText.textContent = won
       ? "The gate shut behind you, and the lanterns stayed cold. Score " + s + ". Best " + best + ". Hodan would say: do it again, faster."
-      : "You collected " + picked + " of 5 lanterns. Score " + s + ". Best " + best + ". The Small One is still laughing.";
+      : "You collected " + picked + " of 5 lanterns. Score " + s + ". Best " + best + ". Bluestane is still laughing.";
     panelBtn.textContent = won ? "Run it again" : "Try the night again";
     scare(won ? 900 : 2200, won ? "you got out. this time." : "you should have run", !won);
   }
@@ -1206,15 +1322,19 @@
   /* ================= input ================= */
 
   window.addEventListener("keydown", function (e) {
-    keys[e.key] = true;
+    var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    keys[key] = true;
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].indexOf(e.key) !== -1) {
       e.preventDefault();
     }
+    if ((e.key === "p" || e.key === "P" || e.key === "Escape") && state === "playing") pauseGame();
+    else if ((e.key === "p" || e.key === "P" || e.key === "Escape") && state === "paused") resumeGame();
     if (e.key === "Enter" && (state === "dead" || state === "won")) startGame();
   });
 
   window.addEventListener("keyup", function (e) {
-    keys[e.key] = false;
+    var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    keys[key] = false;
   });
 
   function setPointer(e) {
@@ -1237,7 +1357,41 @@
     canvas.addEventListener(ev, function () { pointer.active = false; });
   });
 
-  panelBtn.addEventListener("click", startGame);
+  panelBtn.addEventListener("click", function () {
+    if (state === "paused") resumeGame();
+    else startGame();
+  });
+
+  var pauseBtn = document.getElementById("pause-btn");
+  pauseBtn.addEventListener("click", function () {
+    if (state === "paused") resumeGame();
+    else pauseGame();
+  });
+
+  document.querySelectorAll(".touch-btn").forEach(function (button) {
+    var arrowKey = button.dataset.key;
+
+    function press(event) {
+      event.preventDefault();
+      button.classList.add("pressed");
+      keys[arrowKey] = true;
+      if (button.setPointerCapture && event.pointerId !== undefined) {
+        button.setPointerCapture(event.pointerId);
+      }
+    }
+
+    function release(event) {
+      if (event) event.preventDefault();
+      button.classList.remove("pressed");
+      keys[arrowKey] = false;
+    }
+
+    button.addEventListener("pointerdown", press);
+    button.addEventListener("pointerup", release);
+    button.addEventListener("pointercancel", release);
+    button.addEventListener("pointerleave", release);
+  });
+
   scareEl.addEventListener("click", function () { scareEl.classList.remove("on"); });
 
   /* language switch */
@@ -1245,6 +1399,7 @@
   var soStory = document.querySelector(".story-so");
   var bEn = document.getElementById("btn-en");
   var bSo = document.getElementById("btn-so");
+  var moreLink = document.querySelector(".more");
 
   function setLang(lang) {
     var isEn = lang === "en";
@@ -1254,11 +1409,14 @@
     bSo.setAttribute("aria-pressed", String(!isEn));
     document.documentElement.lang = lang;
     document.getElementById("story-title").textContent = isEn ? "The story so far" : "Sheekada ilaa hadda";
+    moreLink.textContent = isEn ? "Read the whole night →" : "Akhriso habeenka oo dhan →";
+    moreLink.href = "story.html";
+    localStorage.setItem("bluestain-language", lang);
   }
 
   bEn.addEventListener("click", function () { setLang("en"); });
   bSo.addEventListener("click", function () { setLang("so"); });
-
+  setLang(localStorage.getItem("bluestain-language") === "so" ? "so" : "en");
   /* ================= boot ================= */
 
   reset();

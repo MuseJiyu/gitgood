@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070a">
+  <meta name="description" content="Play BLUESTAIN, an endless horror survival game.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Play — BLUESTAIN</title>
+  <link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+  <nav class="game-nav" aria-label="Primary navigation">
+    <a class="brand" href="index.html">BLUESTAIN</a>
+    <div class="game-links">
+      <a href="levels.html">Levels</a>
+      <a href="story.html">Story</a>
+    </div>
+  </nav>
+
+  <main class="game-shell">
+    <header class="game-heading">
+      <h1>ENDLESS NIGHT</h1>
+      <p>survive the dark</p>
+    </header>
+
+    <div class="frame">
+      <canvas id="gameCanvas" width="960" height="560" aria-label="Endless BLUESTAIN survival game"></canvas>
+
+      <div class="hud" aria-live="polite">
+        <span class="hearts" id="hudHearts">♥♥♥</span>
+        <span>Stage <b id="hudStage">1</b></span>
+        <span>Lanterns <b id="hudLanterns">0/5</b></span>
+        <span>Time <b id="hudTime">0:00</b></span>
+        <span>Best <b id="hudBest">1</b></span>
+      </div>
+
+      <div class="stage-banner" id="stageBanner">Stage 1</div>
+
+      <div class="panel" id="gamePanel">
+        <h2 id="panelTitle">THE NIGHT HAS THREE BREATHS</h2>
+        <p id="panelText">Find every lantern, avoid the dead, and reach the east gate. Walls stop both you and the zombies.</p>
+        <div class="panel-actions">
+          <button class="action-btn" id="startButton" type="button">Enter the dark</button>
+          <button class="action-btn" id="levelsButton" type="button" onclick="location.href='levels.html'">View levels</button>
+        </div>
+      </div>
+
+      <div class="game-toolbar">
+        <button class="tool-btn" id="pauseButton" type="button" aria-label="Pause or resume">II</button>
+        <button class="tool-btn" id="muteButton" type="button" aria-label="Mute or unmute">♪</button>
+      </div>
+
+      <div class="scare" id="scare" role="dialog" aria-modal="true" aria-label="Bluestane appears">
+        <div><div class="scare-face"></div><h2>BLUESTAIN</h2></div>
+      </div>
+    </div>
+
+    <p class="controls">WASD / arrows to move · P or Escape to pause · drag to aim</p>
+    <div class="touch-controls" aria-label="Touch movement controls">
+      <button class="touch-btn" type="button" data-key="ArrowUp" aria-label="Move up">▲</button>
+      <button class="touch-btn" type="button" data-key="ArrowLeft" aria-label="Move left">◀</button>
+      <button class="touch-btn" type="button" data-key="ArrowDown" aria-label="Move down">▼</button>
+      <button class="touch-btn" type="button" data-key="ArrowRight" aria-label="Move right">▶</button>
+    </div>
+  </main>
+
+  <script src="js/game/endless-game.js"></script>
+</body>
+</html>
