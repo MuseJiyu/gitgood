@@ -5,3 +5,5 @@ on you BOOOOO!
 
 A zombie jumped on you in the grave and u ran like your life is on the line
 but u survived that night.
+
+Then the moon went dark, and the zombies came back for round two.
