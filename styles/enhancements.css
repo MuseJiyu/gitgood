@@ -1,0 +1,78 @@
+:root {
+  --control-surface: rgba(5, 6, 10, 0.78);
+}
+
+.game-toolbar {
+  position: absolute;
+  z-index: 8;
+  right: 12px;
+  bottom: 12px;
+}
+
+.pause-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(232, 226, 208, 0.32);
+  border-radius: 999px;
+  background: var(--control-surface);
+  color: var(--bone);
+  font: 700 0.75rem "Courier New", monospace;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.pause-btn:focus-visible,
+.touch-btn:focus-visible {
+  outline: 3px solid var(--blood-bright);
+  outline-offset: 3px;
+}
+
+.touch-controls {
+  display: none;
+  grid-template-columns: repeat(3, 58px);
+  grid-template-rows: repeat(2, 58px);
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  user-select: none;
+  touch-action: none;
+}
+
+.touch-btn {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(232, 226, 208, 0.24);
+  border-radius: 50%;
+  background: var(--control-surface);
+  color: var(--bone);
+  font: 700 1.25rem "Courier New", monospace;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.touch-btn[data-key="ArrowUp"] { grid-column: 2; grid-row: 1; }
+.touch-btn[data-key="ArrowLeft"] { grid-column: 1; grid-row: 2; }
+.touch-btn[data-key="ArrowDown"] { grid-column: 2; grid-row: 2; }
+.touch-btn[data-key="ArrowRight"] { grid-column: 3; grid-row: 2; }
+
+.touch-btn:active,
+.touch-btn.pressed {
+  background: rgba(179, 18, 27, 0.72);
+  transform: translateY(2px);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .touch-controls { display: grid; }
+  .controls { margin-bottom: 2px; }
+}
+
+@media (max-width: 520px) {
+  .wrap { padding-left: 10px; padding-right: 10px; }
+  .game-toolbar { right: 8px; bottom: 8px; }
+  .hud { inset: 7px 8px auto 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .touch-btn:active,
+  .touch-btn.pressed { transform: none; }
+}

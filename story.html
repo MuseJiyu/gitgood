@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05060a">
+  <meta name="description" content="Read the full English or Somali story of BLUESTAIN.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>The Night — BLUESTAIN</title>
+  <link rel="stylesheet" href="styles/story.css">
+</head>
+<body>
+  <main class="reader-shell">
+    <nav class="reader-nav" aria-label="Story navigation">
+      <a class="brand" href="index.html">BLUESTAIN</a>
+      <div class="reader-actions" role="group" aria-label="Story language">
+        <button id="story-en" type="button" aria-pressed="true">English</button>
+        <button id="story-so" type="button" aria-pressed="false">Somali</button>
+      </div>
+    </nav>
+
+    <div class="reader-layout">
+      <aside class="chapter-index" aria-label="Chapter list">
+        <h2 id="chapter-index-title">Chapters</h2>
+        <div id="chapter-index"></div>
+      </aside>
+
+      <article class="story-reader" id="story-output" aria-live="polite">
+        <p class="loading">Opening the graveyard…</p>
+      </article>
+    </div>
+  </main>
+
+  <script src="js/story-reader.js"></script>
+</body>
+</html>
