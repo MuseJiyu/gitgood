@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZOMBIESTORY — they are still out there</title>
+<title>DHUUSO — survive the night</title>
 <style>
   :root {
     --blood: #b3121b;
@@ -14,7 +14,6 @@
   }
 
   * { box-sizing: border-box; }
-
   html, body { margin: 0; padding: 0; }
 
   body {
@@ -26,98 +25,59 @@
     color: var(--bone);
     font-family: "Courier New", Courier, monospace;
     overflow-x: hidden;
-    cursor: crosshair;
   }
-
-  /* ---------- atmosphere layers ---------- */
 
   .moon {
     position: fixed;
-    top: 8vh;
-    right: 12vw;
-    width: 130px;
-    height: 130px;
+    top: 6vh;
+    right: 8vw;
+    width: 110px;
+    height: 110px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #fdf6d8, #c9c2a0 55%, #6f6a55 100%);
-    box-shadow: 0 0 60px 20px rgba(240, 235, 200, .18), 0 0 160px 70px rgba(200, 220, 255, .07);
-    animation: moonpulse 9s ease-in-out infinite;
+    box-shadow: 0 0 60px 20px rgba(240, 235, 200, .16), 0 0 160px 70px rgba(200, 220, 255, .06);
     pointer-events: none;
     z-index: 0;
   }
 
-  .craters {
+  .moon .craters {
     position: absolute;
     inset: 0;
     border-radius: 50%;
     background:
-      radial-gradient(circle at 30% 60%, rgba(0,0,0,.18) 0 8px, transparent 9px),
-      radial-gradient(circle at 62% 38%, rgba(0,0,0,.14) 0 12px, transparent 13px),
-      radial-gradient(circle at 55% 72%, rgba(0,0,0,.12) 0 6px, transparent 7px);
-  }
-
-  @keyframes moonpulse {
-    0%, 100% { filter: brightness(1); }
-    50%      { filter: brightness(1.25); }
+      radial-gradient(circle at 30% 60%, rgba(0,0,0,.18) 0 7px, transparent 8px),
+      radial-gradient(circle at 62% 38%, rgba(0,0,0,.14) 0 10px, transparent 11px),
+      radial-gradient(circle at 55% 72%, rgba(0,0,0,.12) 0 5px, transparent 6px);
   }
 
   .fog {
     position: fixed;
     left: -50%;
     width: 200%;
-    height: 55vh;
-    bottom: -10vh;
+    height: 50vh;
+    bottom: -12vh;
     background:
-      radial-gradient(ellipse at 25% 50%, rgba(160, 180, 150, .13) 0%, transparent 60%),
-      radial-gradient(ellipse at 70% 60%, rgba(140, 160, 130, .11) 0%, transparent 55%),
-      radial-gradient(ellipse at 50% 40%, rgba(180, 200, 170, .07) 0%, transparent 65%);
+      radial-gradient(ellipse at 25% 50%, rgba(160, 180, 150, .12) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 60%, rgba(140, 160, 130, .10) 0%, transparent 55%);
     filter: blur(14px);
-    animation: drift 38s linear infinite;
+    animation: drift 40s linear infinite;
     pointer-events: none;
     z-index: 1;
   }
 
-  .fog.two {
-    height: 40vh;
-    bottom: 10vh;
-    opacity: .55;
-    animation-duration: 61s;
-    animation-direction: reverse;
-  }
+  .fog.two { height: 34vh; bottom: 12vh; opacity: .5; animation-duration: 63s; animation-direction: reverse; }
 
   @keyframes drift {
-    from { transform: translateX(-12%); }
-    to   { transform: translateX(12%); }
+    from { transform: translateX(-10%); }
+    to   { transform: translateX(10%); }
   }
-
-  .lightning {
-    position: fixed;
-    inset: 0;
-    background: #dbe6ff;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .lightning.flash {
-    animation: flash .45s ease-out;
-  }
-
-  @keyframes flash {
-    0%   { opacity: 0; }
-    6%   { opacity: .55; }
-    12%  { opacity: .05; }
-    20%  { opacity: .35; }
-    100% { opacity: 0; }
-  }
-
-  /* ---------- layout ---------- */
 
   .wrap {
     position: relative;
     z-index: 3;
-    max-width: 820px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 10vh 24px 16vh;
+    padding: 6vh 20px 10vh;
   }
 
   header { text-align: center; }
@@ -125,177 +85,214 @@
   h1 {
     margin: 0;
     font-family: Impact, "Arial Black", sans-serif;
-    font-size: clamp(2.8rem, 12vw, 7rem);
-    letter-spacing: .06em;
+    font-size: clamp(2.4rem, 10vw, 5.5rem);
+    letter-spacing: .08em;
     color: #f1ead8;
-    text-shadow:
-      0 0 12px rgba(255, 40, 60, .55),
-      0 4px 0 #4a0a0f,
-      0 0 42px rgba(179, 18, 27, .8);
-    animation: shiver 4.5s ease-in-out infinite;
+    text-shadow: 0 0 12px rgba(255,40,60,.5), 0 4px 0 #4a0a0f, 0 0 42px rgba(179,18,27,.75);
     user-select: none;
   }
 
-  @keyframes shiver {
-    0%, 92%, 100% { transform: translate(0, 0) rotate(0); }
-    93% { transform: translate(-2px, 1px) rotate(-.5deg); }
-    95% { transform: translate(3px, -1px) rotate(.6deg); }
-    97% { transform: translate(-1px, 2px) rotate(-.3deg); }
-  }
-
   .subtitle {
-    margin: 14px 0 0;
+    margin: 10px 0 0;
     color: var(--moss);
-    letter-spacing: .35em;
+    letter-spacing: .3em;
     text-transform: uppercase;
-    font-size: clamp(.65rem, 2.2vw, .9rem);
+    font-size: clamp(.6rem, 2.2vw, .85rem);
   }
 
-  .drip {
-    display: block;
-    margin: 18px auto 0;
-    width: 140px;
-    height: 46px;
-    background:
-      radial-gradient(circle at 20% 0%, #8e0d15 0 9px, transparent 10px),
-      radial-gradient(circle at 55% 0%, #b3121b 0 13px, transparent 14px),
-      radial-gradient(circle at 85% 0%, #8e0d15 0 7px, transparent 8px),
-      linear-gradient(#a30f18, #a30f18);
-    filter: url(#wobble);
-    animation: veins 6s ease-in-out infinite;
-  }
+  /* ---------------- game ---------------- */
 
-  @keyframes veins {
-    0%, 100% { transform: scaleY(1); opacity: .9; }
-    50%      { transform: scaleY(1.18); opacity: 1; }
-  }
+  .game { margin-top: 5vh; }
 
-  /* ---------- story card ---------- */
-
-  .story {
+  .frame {
     position: relative;
-    margin-top: 8vh;
-    padding: 34px 28px 30px;
-    background: rgba(10, 12, 10, .62);
-    border: 1px solid rgba(179, 18, 27, .35);
+    border: 1px solid rgba(179, 18, 27, .45);
     border-radius: 4px;
-    box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 22px 60px rgba(0, 0, 0, .7), inset 0 0 80px rgba(0,0,0,.55);
-    backdrop-filter: blur(2px);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 24px 70px rgba(0,0,0,.75), 0 0 60px rgba(179,18,27,.12);
+    overflow: hidden;
+    background: #04050a;
   }
 
-  .story::before {
-    content: "";
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+  }
+
+  .hud {
     position: absolute;
-    inset: -1px;
-    border-radius: 4px;
-    padding: 1px;
-    background: linear-gradient(140deg, rgba(255,43,61,.5), transparent 40%, rgba(125,143,90,.35));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-            mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  .story p {
-    margin: 0 0 1.35em;
-    font-size: clamp(1rem, 2.4vw, 1.18rem);
-    line-height: 1.85;
-    color: #cfc9b8;
-  }
-
-  .story p:last-child { margin-bottom: 0; }
-
-  .story p.first { color: #9fae7f; letter-spacing: .08em; }
-
-  .story p.boo {
-    font-family: Impact, "Arial Black", sans-serif;
-    font-size: clamp(2rem, 9vw, 4rem);
-    letter-spacing: .12em;
-    color: var(--blood-bright);
-    text-shadow: 0 0 24px rgba(255, 43, 61, .8), 0 0 70px rgba(179, 18, 27, .6);
-    text-align: center;
-    margin: .4em 0 .7em;
-    animation: boopulse 2.2s ease-in-out infinite;
-  }
-
-  @keyframes boopulse {
-    0%, 100% { transform: scale(1); opacity: .92; }
-    50%      { transform: scale(1.06); opacity: 1; }
-  }
-
-  .story p.reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity .9s ease, transform .9s ease;
-  }
-
-  .story p.reveal.seen {
-    opacity: 1;
-    transform: none;
-  }
-
-  .lang-switch {
+    inset: 10px 12px auto 12px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     gap: 10px;
-    margin-top: 6vh;
+    font-size: clamp(.6rem, 2vw, .8rem);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #cfc9b8;
+    pointer-events: none;
+    text-shadow: 0 0 8px #000, 0 1px 2px #000;
     flex-wrap: wrap;
   }
 
-  .lang-switch button, .scare-btn {
+  .hud .hearts { color: var(--blood-bright); letter-spacing: .2em; }
+  .hud .hearts .lost { color: #3a2b2b; }
+
+  .hud b { color: #fff; font-weight: normal; }
+
+  .panel {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 45%, rgba(20, 0, 4, .82), rgba(3, 3, 6, .95));
+    gap: 10px;
+    justify-items: center;
+  }
+
+  .panel[hidden] { display: none; }
+
+  .panel h2 {
+    margin: 0;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(1.6rem, 6vw, 3rem);
+    letter-spacing: .06em;
+    color: #f1ead8;
+    text-shadow: 0 0 22px rgba(179, 18, 27, .8);
+  }
+
+  .panel p {
+    margin: 0;
+    max-width: 34ch;
+    color: #a9a494;
+    font-size: clamp(.72rem, 2.4vw, .9rem);
+    line-height: 1.7;
+  }
+
+  .btn {
     font-family: inherit;
-    font-size: .85rem;
+    font-size: .9rem;
     letter-spacing: .18em;
     text-transform: uppercase;
     color: var(--bone);
-    background: rgba(0, 0, 0, .45);
-    border: 1px solid rgba(179, 18, 27, .5);
-    padding: 10px 18px;
+    background: rgba(0, 0, 0, .5);
+    border: 1px solid rgba(255, 43, 61, .65);
+    padding: 13px 26px;
     border-radius: 2px;
     cursor: pointer;
-    transition: background .25s, box-shadow .25s, transform .1s;
+    transition: background .2s, box-shadow .2s, transform .1s;
+    margin-top: 6px;
   }
 
-  .lang-switch button:hover, .scare-btn:hover {
-    background: rgba(179, 18, 27, .22);
-    box-shadow: 0 0 22px rgba(179, 18, 27, .45);
+  .btn:hover { background: rgba(179, 18, 27, .28); box-shadow: 0 0 26px rgba(255, 43, 61, .5); }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { border-color: rgba(125, 143, 90, .6); }
+
+  .controls {
+    margin: 14px 0 0;
+    text-align: center;
+    color: #6f755f;
+    font-size: clamp(.6rem, 2vw, .75rem);
+    letter-spacing: .18em;
+    text-transform: uppercase;
   }
 
-  .lang-switch button:active, .scare-btn:active { transform: translateY(1px); }
+  /* ---------------- story ---------------- */
+
+  .story { margin-top: 9vh; }
+
+  .story h3 {
+    margin: 0 0 0.6em;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(1.3rem, 5vw, 2rem);
+    letter-spacing: .05em;
+    color: #e6dfcc;
+  }
+
+  .chapter {
+    border-left: 2px solid rgba(179, 18, 27, .45);
+    padding: 0 0 0 18px;
+    margin: 0 0 1.6em;
+  }
+
+  .chapter p {
+    margin: 0 0 1em;
+    line-height: 1.85;
+    font-size: clamp(.92rem, 2.4vw, 1.05rem);
+    color: #c4bfae;
+  }
+
+  .rules {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.4em;
+    counter-reset: rule;
+  }
+
+  .rules li {
+    counter-increment: rule;
+    position: relative;
+    padding: 0 0 0 34px;
+    margin: 0 0 .8em;
+    line-height: 1.7;
+    color: #c4bfae;
+    font-size: clamp(.88rem, 2.3vw, 1rem);
+  }
+
+  .rules li::before {
+    content: counter(rule);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-content: center;
+    border: 1px solid rgba(179, 18, 27, .6);
+    border-radius: 50%;
+    color: var(--blood-bright);
+    font-size: .7rem;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 4px;
+    color: #9fae7f;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .78rem;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(159, 174, 127, .5);
+    padding-bottom: 2px;
+  }
+
+  .more:hover { color: #d7e3b8; }
+
+  .lang-switch { display: flex; justify-content: center; gap: 10px; margin-top: 6vh; flex-wrap: wrap; }
+
+  .lang-switch button {
+    font-family: inherit;
+    font-size: .8rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--bone);
+    background: rgba(0,0,0,.45);
+    border: 1px solid rgba(179, 18, 27, .5);
+    padding: 9px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background .25s, box-shadow .25s;
+  }
 
   .lang-switch button[aria-pressed="true"] {
     background: var(--blood);
     border-color: var(--blood-bright);
-    box-shadow: 0 0 26px rgba(255, 43, 61, .5);
+    box-shadow: 0 0 24px rgba(255, 43, 61, .45);
   }
 
-  /* ---------- scare button ---------- */
-
-  .scare-zone {
-    margin-top: 9vh;
-    text-align: center;
-  }
-
-  .scare-btn {
-    font-size: 1rem;
-    padding: 16px 34px;
-    border-color: rgba(255, 43, 61, .65);
-    animation: breathe 3.4s ease-in-out infinite;
-  }
-
-  @keyframes breathe {
-    0%, 100% { box-shadow: 0 0 14px rgba(179, 18, 27, .25); }
-    50%      { box-shadow: 0 0 34px rgba(255, 43, 61, .6); }
-  }
-
-  .hint {
-    margin-top: 14px;
-    font-size: .72rem;
-    color: #6f755f;
-    letter-spacing: .2em;
-  }
-
-  /* ---------- jump scare ---------- */
+  /* ---------------- jump scare ---------------- */
 
   #scare {
     position: fixed;
@@ -303,9 +300,8 @@
     z-index: 50;
     display: none;
     place-items: center;
-    background:
-      radial-gradient(circle at 50% 45%, rgba(90, 0, 6, .92) 0%, rgba(5, 0, 2, .98) 70%);
     text-align: center;
+    background: radial-gradient(circle at 50% 45%, rgba(90, 0, 6, .9) 0%, rgba(5, 0, 2, .98) 70%);
     overflow: hidden;
   }
 
@@ -317,8 +313,9 @@
   }
 
   .face {
-    width: min(62vw, 380px);
-    height: min(62vw, 380px);
+    width: min(52vw, 300px);
+    height: min(52vw, 300px);
+    margin: 0 auto;
     border-radius: 46% 54% 52% 48% / 58% 46% 54% 42%;
     background:
       radial-gradient(circle at 32% 42%, #ffe9a8 0 7%, transparent 8%),
@@ -330,32 +327,11 @@
       radial-gradient(circle at 78% 66%, #4a1b12 0 5%, transparent 6%),
       radial-gradient(circle at 50% 46%, #8d7d5c 0%, #5b4a33 55%, #2c2117 100%);
     box-shadow: 0 0 70px 20px rgba(255, 43, 61, .35), inset 0 0 60px rgba(0, 0, 0, .9);
-    animation: faceIn .5s cubic-bezier(.2, 1.6, .4, 1) both, wobble 5s ease-in-out infinite .5s;
-    position: relative;
-  }
-
-  .face::before, .face::after {
-    content: "";
-    position: absolute;
-    width: 6px;
-    height: 46px;
-    background: var(--blood-bright);
-    border-radius: 50%;
-    opacity: .0;
-    animation: tear 2.6s ease-in infinite;
-  }
-
-  .face::before { left: 33%; top: 46%; }
-  .face::after  { right: 31%; top: 44%; animation-delay: .9s; }
-
-  @keyframes tear {
-    0%   { opacity: 0; transform: translateY(0) scaleY(.4); }
-    20%  { opacity: 1; }
-    100% { opacity: 0; transform: translateY(90px) scaleY(1.6); }
+    animation: faceIn .45s cubic-bezier(.2, 1.6, .4, 1) both, wobble 4s ease-in-out infinite .45s;
   }
 
   @keyframes faceIn {
-    from { transform: scale(.2) rotate(-8deg); opacity: 0; }
+    from { transform: scale(.3) rotate(-7deg); opacity: 0; }
     to   { transform: scale(1) rotate(0); opacity: 1; }
   }
 
@@ -367,9 +343,9 @@
   }
 
   #scare h2 {
-    margin: 26px 0 0;
+    margin: 18px 0 0;
     font-family: Impact, "Arial Black", sans-serif;
-    font-size: clamp(2.4rem, 13vw, 6.5rem);
+    font-size: clamp(2rem, 12vw, 5.5rem);
     color: #ff3a4a;
     letter-spacing: .1em;
     text-shadow: 0 0 30px rgba(255, 43, 61, .9);
@@ -377,8 +353,8 @@
   }
 
   @keyframes shake {
-    0%   { transform: translate(0, 0); }
-    50%  { transform: translate(-4px, 2px); }
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-4px, 2px); }
     100% { transform: translate(3px, -2px); }
   }
 
@@ -386,19 +362,9 @@
     color: #b9a99a;
     letter-spacing: .25em;
     text-transform: uppercase;
-    font-size: .8rem;
+    font-size: .75rem;
+    margin-top: 6px;
   }
-
-  #scare.run { animation: camera .12s steps(2) infinite; }
-
-  @keyframes camera {
-    0%   { transform: translate(0, 0); }
-    33%  { transform: translate(-6px, 4px); }
-    66%  { transform: translate(5px, -5px); }
-    100% { transform: translate(-2px, 2px); }
-  }
-
-  /* ---------- footer ---------- */
 
   footer {
     position: relative;
@@ -406,27 +372,13 @@
     text-align: center;
     padding: 0 24px 8vh;
     color: #52584a;
-    font-size: .75rem;
+    font-size: .72rem;
     letter-spacing: .22em;
     text-transform: uppercase;
   }
 
-  .blood-cursor {
-    position: fixed;
-    top: 0; left: 0;
-    width: 10px; height: 10px;
-    margin: -5px 0 0 -5px;
-    border-radius: 50%;
-    background: rgba(179, 18, 27, .55);
-    box-shadow: 0 0 14px rgba(255, 43, 61, .7);
-    pointer-events: none;
-    z-index: 60;
-    transition: transform .09s linear, width .2s, height .2s, margin .2s;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-    .story p.reveal { opacity: 1; transform: none; }
+    .fog, .moon { animation: none !important; }
   }
 </style>
 </head>
@@ -435,63 +387,86 @@
 <div class="moon"><div class="craters"></div></div>
 <div class="fog"></div>
 <div class="fog two"></div>
-<div class="lightning" id="lightning"></div>
-<div class="blood-cursor" id="blood"></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="wobble">
-    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="noise"/>
-    <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
 
 <main class="wrap">
   <header>
-    <h1>ZOMBIESTORY</h1>
-    <p class="subtitle">graveyard · midnight · no way back</p>
-    <span class="drip" aria-hidden="true"></span>
+    <h1>DHUUSO</h1>
+    <p class="subtitle">five lanterns · one gate · one night</p>
   </header>
 
-  <section class="story" id="story" aria-live="polite">
-    <!-- English -->
-    <div class="story-en" lang="en">
-      <p class="reveal first">hey it's zombiestory</p>
-      <p class="reveal">it was a dark night and there was two zombies who was lirking in the dark then one jumbed-</p>
-      <p class="reveal boo">BOOOOO!</p>
-      <p class="reveal">A zombie jumped on you in the grave and u ran like your life is on the line</p>
-      <p class="reveal">but u survived that night.</p>
-      <p class="reveal">Then the moon went dark, and the zombies came back for round two.</p>
-    </div>
+  <section class="game">
+    <div class="frame">
+      <canvas id="game" width="960" height="560" aria-label="Zombie game: collect five lanterns and reach the gate"></canvas>
 
-    <!-- Somali -->
-    <div class="story-so" lang="so" hidden>
-      <p class="reveal first">haye waa sheeko-zombi</p>
-      <p class="reveal">waxay ahayd habeen mugdi ah, waxaana jiray laba zombi oo mugdiga ku dhex qarsoomay, kadib mid baa kugu booday -</p>
-      <p class="reveal boo">BOOOOO!</p>
-      <p class="reveal">Zombi baa kugu booday qabriga, adiguna waad carartay sidii naftaadu khatar ugu jirto</p>
-      <p class="reveal">laakiin habeenkaas waad ka badbaaday.</p>
-      <p class="reveal">Kadib dayaxii wuu madoobaaday, zombiyadiina way soo noqdeen wareeg labaad.</p>
+      <div class="hud">
+        <span class="hearts" id="hud-hp">♥♥♥</span>
+        <span>lanterns <b id="hud-lanterns">0/5</b></span>
+        <span>time <b id="hud-time">0:00</b></span>
+        <span>best <b id="hud-best">0</b></span>
+      </div>
+
+      <div class="panel" id="panel">
+        <h2 id="panel-title">THE GRAVEYARD OF DHUUSO</h2>
+        <p id="panel-text">Two zombies came back for round two. Collect five lanterns, then run for the east gate. Three breaths. Do not stop to listen.</p>
+        <button class="btn" id="panel-btn">Enter the dark</button>
+      </div>
     </div>
+    <p class="controls">arrows / wasd to run · or drag on the dark</p>
   </section>
 
-  <div class="lang-switch" role="group" aria-label="Language">
-    <button id="btn-en" aria-pressed="true">English</button>
-    <button id="btn-so" aria-pressed="false">Somali</button>
-  </div>
+  <section class="story">
+    <h3 id="story-title">The story so far</h3>
 
-  <div class="scare-zone">
-    <button class="scare-btn" id="scareBtn">Do not press this</button>
-    <p class="hint">warning: the dark is listening · sound on</p>
-  </div>
+    <div class="story-en" lang="en">
+      <div class="chapter">
+        <p>hey it's zombiestory. It was a dark night in the little town of Dhuuso, and there were two zombies lurking in the dark. Then one jumped on you. <strong>BOOOOO!</strong></p>
+        <p>A zombie jumped on you in the grave and you ran like your life was on the line. But you survived that night. Then the moon went dark, and the zombies came back for round two.</p>
+      </div>
+
+      <ul class="rules">
+        <li>Never answer a voice that knows your name but not your face.</li>
+        <li>If a grave is open, do not look inside. If you look, do not count what you see.</li>
+        <li>Zombies cannot run uphill. If you are on flat ground, find a hill.</li>
+        <li>A lantern keeps them slow. Five lanterns keep them out.</li>
+        <li>When the moon goes dark, the old gate opens for one minute.</li>
+        <li>If the Small One laughs, you are already too close.</li>
+        <li>Never say "it is only a story." They hear that. They love that.</li>
+      </ul>
+    </div>
+
+    <div class="story-so" lang="so" hidden>
+      <div class="chapter">
+        <p>haye waa sheeko-zombi. Waxay ahayd habeen mugdi ah magaalada yar ee Dhuuso, waxaana mugdiga ku dhex qarsoomay laba zombi. Kadib mid baa kugu booday. <strong>BOOOOO!</strong></p>
+        <p>Zombi baa kugu booday qabriga, adiguna waad carartay sidii naftaadu khatar ugu jirto. Laakiin habeenkaas waad ka badbaaday. Kadib dayaxii wuu madoobaaday, zombiyadiina way soo noqdeen wareeg labaad.</p>
+      </div>
+
+      <ul class="rules">
+        <li>Marnaba ha ka jawaabin cod yaqaan magacaaga laakiin aan aqoon wejigaaga.</li>
+        <li>Haddii qabri furan yahay, gudaha ha fiirin. Haddii aad fiiriso, waxaad aragto ha tirin.</li>
+        <li>Zombiyadu ma carari karaan kor u kaca.</li>
+        <li>Faynuus waxay ka dhigtaa iyaga gaabis. Shan faynuus ayaa ka celiya.</li>
+        <li>Marka dayaxu madoobaado, albaabka duugga ah wuu furmaa.</li>
+        <li>Haddii kan yar qoslo, aad baad ugu dhowdahay.</li>
+        <li>Marnaba ha dhihin "waa sheeko uun."</li>
+      </ul>
+    </div>
+
+    <a class="more" href="zombiestory.md">Read the whole night →</a>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button id="btn-en" aria-pressed="true">English</button>
+      <button id="btn-so" aria-pressed="false">Somali</button>
+    </div>
+  </section>
 </main>
 
-<footer>they are still out there · zombiestory</footer>
+<footer>keep a light on · dhuuso</footer>
 
 <div id="scare" role="dialog" aria-modal="true" aria-label="Jump scare">
   <div>
     <div class="face" aria-hidden="true"></div>
     <h2>BOO</h2>
-    <p>you should have run</p>
+    <p id="scare-line">you should have run</p>
   </div>
 </div>
 
@@ -499,128 +474,118 @@
 (function () {
   "use strict";
 
+  /* ================= setup ================= */
+
+  var canvas = document.getElementById("game");
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width;
+  var H = canvas.height;
+
+  var dark = document.createElement("canvas");
+  dark.width = W;
+  dark.height = H;
+  var dctx = dark.getContext("2d");
+
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---- reveal story lines as they scroll into view ---- */
-  var lines = document.querySelectorAll(".story p.reveal");
-  var revealAll = function () {
-    lines.forEach(function (p) { p.classList.add("seen"); });
-  };
+  var GATE = { x: W - 46, y: H / 2, w: 26, h: 190 };
 
-  if (reduce || !("IntersectionObserver" in window)) {
-    revealAll();
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("seen");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.25 });
-    lines.forEach(function (p) { io.observe(p); });
-  }
+  var LANTERNS = [
+    { x: 175, y: 120 },
+    { x: 640, y: 95 },
+    { x: 790, y: 445 },
+    { x: 310, y: 450 },
+    { x: 500, y: 275 }
+  ];
 
-  /* ---- lightning ---- */
-  var bolt = document.getElementById("lightning");
-  function strike() {
-    if (reduce) return;
-    bolt.classList.remove("flash");
-    void bolt.offsetWidth;
-    bolt.classList.add("flash");
-  }
-  if (!reduce) {
-    (function schedule() {
-      setTimeout(function () { strike(); schedule(); }, 6000 + Math.random() * 9000);
-    })();
-  }
-
-  /* ---- blood cursor ---- */
-  var dot = document.getElementById("blood");
-  if (!reduce) {
-    window.addEventListener("pointermove", function (e) {
-      dot.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
-    }, { passive: true });
-    window.addEventListener("pointerdown", function () {
-      dot.style.width = "26px";
-      dot.style.height = "26px";
-      dot.style.margin = "-13px 0 0 -13px";
-      setTimeout(function () {
-        dot.style.width = "10px";
-        dot.style.height = "10px";
-        dot.style.margin = "-5px 0 0 -5px";
-      }, 180);
-    });
-  } else {
-    dot.style.display = "none";
-  }
-
-  /* ---- language switch ---- */
-  var en = document.querySelector(".story-en");
-  var so = document.querySelector(".story-so");
-  var bEn = document.getElementById("btn-en");
-  var bSo = document.getElementById("btn-so");
-
-  function setLang(lang) {
-    var isEn = lang === "en";
-    en.hidden = !isEn;
-    so.hidden = isEn;
-    bEn.setAttribute("aria-pressed", String(isEn));
-    bSo.setAttribute("aria-pressed", String(!isEn));
-    document.documentElement.lang = lang;
-    revealAll();
-  }
-  bEn.addEventListener("click", function () { setLang("en"); });
-  bSo.addEventListener("click", function () { setLang("so"); });
-
-  /* ---- sound ---- */
-  var audioCtx = null;
-  function ctx() {
-    if (!audioCtx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
+  var STONES = (function () {
+    var seed = 1337;
+    function rand() {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed / 2147483648;
     }
-    return audioCtx;
+    var out = [];
+    for (var i = 0; i < 16; i++) {
+      var x = 90 + rand() * (W - 220);
+      var y = 70 + rand() * (H - 140);
+      if (Math.abs(y - H / 2) < 60 && (x < 200 || x > W - 260)) continue;
+      if (Math.hypot(x - 500, y - 275) < 60) continue;
+      out.push({
+        x: x,
+        y: y,
+        w: 16 + rand() * 12,
+        h: 22 + rand() * 18,
+        tilt: (rand() - 0.5) * 0.3
+      });
+    }
+    return out;
+  })();
+
+  var keys = Object.create(null);
+  var pointer = { active: false, x: 0, y: 0 };
+
+  var state = "menu";      // menu | playing | dead | won
+  var player, zombies, lanterns, parts, picked, elapsed, shake, best, whisperTimer, spawnTimer;
+  var lastTime = 0;
+
+  best = Number(localStorage.getItem("dhuuso-best") || 0);
+
+  var hudHp = document.getElementById("hud-hp");
+  var hudLan = document.getElementById("hud-lanterns");
+  var hudTime = document.getElementById("hud-time");
+  var hudBest = document.getElementById("hud-best");
+  var panel = document.getElementById("panel");
+  var panelTitle = document.getElementById("panel-title");
+  var panelText = document.getElementById("panel-text");
+  var panelBtn = document.getElementById("panel-btn");
+
+  /* ================= sound ================= */
+
+  var actx = null;
+  function audio() {
+    if (!actx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) actx = new AC();
+    }
+    if (actx && actx.state === "suspended") actx.resume();
+    return actx;
   }
 
-  function roar() {
-    var c = ctx();
+  function growl(loud) {
+    var c = audio();
     if (!c) return;
-    if (c.state === "suspended") c.resume();
     var now = c.currentTime;
     var master = c.createGain();
     master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(0.5, now + 0.05);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+    master.gain.exponentialRampToValueAtTime(loud ? 0.6 : 0.3, now + 0.04);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
     master.connect(c.destination);
 
-    // low growl
     var osc = c.createOscillator();
     osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(120, now);
-    osc.frequency.exponentialRampToValueAtTime(38, now + 1.4);
+    osc.frequency.setValueAtTime(130, now);
+    osc.frequency.exponentialRampToValueAtTime(36, now + 1.3);
 
     var lfo = c.createOscillator();
-    lfo.frequency.value = 18;
+    lfo.frequency.value = 17;
     var lfoGain = c.createGain();
-    lfoGain.gain.value = 24;
+    lfoGain.gain.value = 26;
     lfo.connect(lfoGain);
     lfoGain.connect(osc.frequency);
 
     var filter = c.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(1800, now);
-    filter.frequency.exponentialRampToValueAtTime(300, now + 1.4);
+    filter.frequency.setValueAtTime(1900, now);
+    filter.frequency.exponentialRampToValueAtTime(260, now + 1.3);
 
     osc.connect(filter);
     filter.connect(master);
     osc.start(now);
     lfo.start(now);
-    osc.stop(now + 1.7);
-    lfo.stop(now + 1.7);
+    osc.stop(now + 1.5);
+    lfo.stop(now + 1.5);
 
-    // noise burst
-    var len = Math.floor(c.sampleRate * 0.8);
+    var len = Math.floor(c.sampleRate * 0.7);
     var buffer = c.createBuffer(1, len, c.sampleRate);
     var data = buffer.getChannelData(0);
     for (var i = 0; i < len; i++) {
@@ -628,36 +593,677 @@
     }
     var noise = c.createBufferSource();
     noise.buffer = buffer;
-    var nGain = c.createGain();
-    nGain.gain.value = 0.12;
-    noise.connect(nGain);
-    nGain.connect(master);
+    var ng = c.createGain();
+    ng.gain.value = 0.1;
+    noise.connect(ng);
+    ng.connect(master);
     noise.start(now);
   }
 
-  /* ---- jump scare ---- */
-  var scare = document.getElementById("scare");
-  var btn = document.getElementById("scareBtn");
-  var busy = false;
-
-  function close() {
-    scare.classList.remove("on", "run");
-    busy = false;
+  function chime() {
+    var c = audio();
+    if (!c) return;
+    var now = c.currentTime;
+    [660, 990].forEach(function (f, i) {
+      var o = c.createOscillator();
+      var g = c.createGain();
+      o.type = "triangle";
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, now + i * 0.07);
+      g.gain.exponentialRampToValueAtTime(0.22, now + i * 0.07 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 0.6);
+      o.connect(g);
+      g.connect(c.destination);
+      o.start(now + i * 0.07);
+      o.stop(now + i * 0.07 + 0.7);
+    });
   }
 
-  btn.addEventListener("click", function () {
-    if (busy) return;
-    busy = true;
-    scare.classList.add("on", "run");
-    roar();
-    strike();
-    setTimeout(close, 2600);
+  /* ================= scares ================= */
+
+  var scareEl = document.getElementById("scare");
+  var scareLine = document.getElementById("scare-line");
+  var scareTimer = null;
+
+  function scare(ms, line, loud) {
+    scareLine.textContent = line || "you should have run";
+    scareEl.classList.add("on");
+    growl(loud !== false);
+    if (scareTimer) clearTimeout(scareTimer);
+    scareTimer = setTimeout(function () {
+      scareEl.classList.remove("on");
+    }, ms);
+  }
+
+  /* ================= game state ================= */
+
+  function reset() {
+    player = { x: 90, y: H / 2, r: 13, hp: 3, inv: 0, angle: 0, vx: 0, vy: 0 };
+    zombies = [];
+    lanterns = LANTERNS.map(function (p) { return { x: p.x, y: p.y, taken: false, phase: Math.random() * 6.28 }; });
+    parts = [];
+    picked = 0;
+    elapsed = 0;
+    shake = 0;
+    spawnTimer = 1.2;
+    whisperTimer = 18 + Math.random() * 14;
+    updateHud();
+  }
+
+  function startGame() {
+    reset();
+    state = "playing";
+    panel.hidden = true;
+    audio();
+  }
+
+  function updateHud() {
+    var full = Math.max(0, player ? player.hp : 0);
+    var empty = 3 - full;
+    hudHp.innerHTML = new Array(full + 1).join("♥") +
+      (empty > 0 ? '<span class="lost">' + new Array(empty + 1).join("♥") + "</span>" : "");
+    hudLan.textContent = picked + "/5";
+    var t = Math.floor(elapsed);
+    hudTime.textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+    hudBest.textContent = String(best);
+  }
+
+  function score() {
+    return picked * 100 + Math.floor(elapsed) * 5;
+  }
+
+  function endGame(won) {
+    state = won ? "won" : "dead";
+    var s = score();
+    if (s > best) {
+      best = s;
+      localStorage.setItem("dhuuso-best", String(best));
+    }
+    updateHud();
+    panel.hidden = false;
+    panelTitle.textContent = won ? "YOU GOT OUT" : "THE NIGHT GOT YOU";
+    panelText.textContent = won
+      ? "The gate shut behind you, and the lanterns stayed cold. Score " + s + ". Best " + best + ". Hodan would say: do it again, faster."
+      : "You collected " + picked + " of 5 lanterns. Score " + s + ". Best " + best + ". The Small One is still laughing.";
+    panelBtn.textContent = won ? "Run it again" : "Try the night again";
+    scare(won ? 900 : 2200, won ? "you got out. this time." : "you should have run", !won);
+  }
+
+  /* ================= helpers ================= */
+
+  function spawnZombie() {
+    var side = Math.floor(Math.random() * 3); // 0 left, 1 top, 2 bottom
+    var x, y;
+    if (side === 0) { x = -30; y = 50 + Math.random() * (H - 100); }
+    else if (side === 1) { x = 80 + Math.random() * (W - 160); y = -30; }
+    else { x = 80 + Math.random() * (W - 160); y = H + 30; }
+
+    if (Math.hypot(x - player.x, y - player.y) < 180) { x += 220; }
+
+    var small = Math.random() < 0.45;
+    zombies.push({
+      x: x,
+      y: y,
+      r: small ? 12 : 17,
+      base: small ? 82 : 58,
+      phase: Math.random() * 6.28,
+      tall: !small,
+      hit: 0
+    });
+  }
+
+  function burst(x, y, color, n) {
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.28;
+      var sp = 40 + Math.random() * 180;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 0.5 + Math.random() * 0.6,
+        max: 1.1,
+        color: color,
+        r: 2 + Math.random() * 3
+      });
+    }
+  }
+
+  /* ================= update ================= */
+
+  function update(dt) {
+    elapsed += dt;
+    if (shake > 0) shake = Math.max(0, shake - dt * 22);
+
+    /* --- movement --- */
+    var mx = 0;
+    var my = 0;
+    if (keys.ArrowLeft || keys.a) mx -= 1;
+    if (keys.ArrowRight || keys.d) mx += 1;
+    if (keys.ArrowUp || keys.w) my -= 1;
+    if (keys.ArrowDown || keys.s) my += 1;
+
+    if (!mx && !my && pointer.active) {
+      var dx = pointer.x - player.x;
+      var dy = pointer.y - player.y;
+      var d = Math.hypot(dx, dy);
+      if (d > 12) { mx = dx / d; my = dy / d; }
+    }
+
+    var len = Math.hypot(mx, my);
+    if (len > 0) {
+      mx /= len;
+      my /= len;
+      player.angle = Math.atan2(my, mx);
+    }
+
+    var speed = 205;
+    player.vx += (mx * speed - player.vx) * Math.min(1, dt * 14);
+    player.vy += (my * speed - player.vy) * Math.min(1, dt * 14);
+    player.x += player.vx * dt;
+    player.y += player.vy * dt;
+
+    player.x = Math.max(24, Math.min(W - 24, player.x));
+    player.y = Math.max(24, Math.min(H - 24, player.y));
+
+    if (player.inv > 0) player.inv -= dt;
+
+    /* --- lanterns --- */
+    lanterns.forEach(function (l) {
+      if (l.taken) return;
+      if (Math.hypot(l.x - player.x, l.y - player.y) < 30) {
+        l.taken = true;
+        picked++;
+        chime();
+        burst(l.x, l.y, "#b9ff6a", 14);
+        updateHud();
+      }
+    });
+
+    /* --- zombies --- */
+    spawnTimer -= dt;
+    var maxZ = 8 + Math.min(10, Math.floor(elapsed / 12));
+    if (spawnTimer <= 0 && zombies.length < maxZ) {
+      spawnZombie();
+      spawnTimer = Math.max(0.8, 2.4 - elapsed * 0.02);
+    }
+
+    zombies.forEach(function (z) {
+      if (z.hit > 0) z.hit -= dt;
+      var dx = player.x - z.x;
+      var dy = player.y - z.y;
+      var d = Math.hypot(dx, dy) || 1;
+      var sp = z.base + Math.min(70, elapsed * 1.1);
+      z.phase += dt * 4;
+      var wob = Math.sin(z.phase) * 0.4;
+      var nx = dx / d + wob * (dy / d);
+      var ny = dy / d - wob * (dx / d);
+      var n = Math.hypot(nx, ny) || 1;
+      z.x += (nx / n) * sp * dt;
+      z.y += (ny / n) * sp * dt;
+
+      /* hit player */
+      if (player.inv <= 0 && Math.hypot(z.x - player.x, z.y - player.y) < z.r + player.r) {
+        player.hp--;
+        player.inv = 1.6;
+        shake = 1;
+        var a = Math.atan2(player.y - z.y, player.x - z.x);
+        player.vx = Math.cos(a) * 320;
+        player.vy = Math.sin(a) * 320;
+        burst(player.x, player.y, "#c40f1c", 22);
+        updateHud();
+        if (player.hp <= 0) {
+          endGame(false);
+        } else {
+          scare(1400, "it touched you", true);
+        }
+      }
+    });
+
+    /* keep zombies apart a little, so they do not stack into one blob */
+    for (var i = 0; i < zombies.length; i++) {
+      for (var j = i + 1; j < zombies.length; j++) {
+        var a1 = zombies[i];
+        var b1 = zombies[j];
+        var ddx = b1.x - a1.x;
+        var ddy = b1.y - a1.y;
+        var dd = Math.hypot(ddx, ddy) || 1;
+        var min = a1.r + b1.r;
+        if (dd < min) {
+          var push = (min - dd) / 2;
+          a1.x -= (ddx / dd) * push;
+          a1.y -= (ddy / dd) * push;
+          b1.x += (ddx / dd) * push;
+          b1.y += (ddy / dd) * push;
+        }
+      }
+    }
+
+    /* --- particles --- */
+    for (var k = parts.length - 1; k >= 0; k--) {
+      var p = parts[k];
+      p.life -= dt;
+      if (p.life <= 0) { parts.splice(k, 1); continue; }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 0.94;
+      p.vy *= 0.94;
+    }
+
+    /* --- ambience: a rare whisper in the dark --- */
+    whisperTimer -= dt;
+    if (whisperTimer <= 0) {
+      whisperTimer = 20 + Math.random() * 18;
+      if (!reduce) scare(320, "something whispered your name", false);
+    }
+
+    /* --- gate --- */
+    if (picked >= 5) {
+      var nearGate = player.x > GATE.x - 70 &&
+        Math.abs(player.y - GATE.y) < GATE.h / 2;
+      if (nearGate) endGame(true);
+    }
+  }
+
+  /* ================= draw ================= */
+
+  function drawGround() {
+    ctx.fillStyle = "#0a0e0b";
+    ctx.fillRect(0, 0, W, H);
+
+    var g = ctx.createRadialGradient(W * 0.5, H * 0.4, 40, W * 0.5, H * 0.5, W * 0.75);
+    g.addColorStop(0, "#141b14");
+    g.addColorStop(1, "#05070a");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    /* faint paths */
+    ctx.strokeStyle = "rgba(120, 140, 110, 0.05)";
+    ctx.lineWidth = 1;
+    for (var i = 0; i < 9; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, (i * 71) % H);
+      ctx.bezierCurveTo(W * 0.3, (i * 53) % H, W * 0.7, (i * 97) % H, W, (i * 37) % H);
+      ctx.stroke();
+    }
+
+    /* fence */
+    ctx.strokeStyle = "rgba(150, 160, 140, 0.07)";
+    ctx.lineWidth = 2;
+    for (var x = 14; x < W; x += 34) {
+      ctx.beginPath();
+      ctx.moveTo(x, 8);
+      ctx.lineTo(x, H - 8);
+      ctx.stroke();
+    }
+  }
+
+  function drawGate() {
+    var open = picked >= 5;
+    var bx = GATE.x;
+    var by = GATE.y - GATE.h / 2;
+
+    /* glow when open */
+    if (open) {
+      var g = ctx.createRadialGradient(bx, GATE.y, 10, bx, GATE.y, 140);
+      g.addColorStop(0, "rgba(255, 244, 180, 0.35)");
+      g.addColorStop(1, "rgba(255, 244, 180, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(bx, GATE.y, 140, 0, 6.29);
+      ctx.fill();
+    }
+
+    /* posts */
+    ctx.fillStyle = "#1b211a";
+    ctx.fillRect(bx - 46, by - 14, 20, GATE.h + 28);
+    ctx.fillRect(bx + 26, by - 14, 20, GATE.h + 28);
+    ctx.fillStyle = "#2a3326";
+    ctx.fillRect(bx - 46, by - 14, 20, 8);
+    ctx.fillRect(bx + 26, by - 14, 20, 8);
+
+    /* bars */
+    ctx.strokeStyle = open ? "rgba(120, 150, 90, 0.35)" : "rgba(120, 132, 108, 0.5)";
+    ctx.lineWidth = 3;
+    for (var i = 0; i < 6; i++) {
+      var y = by + 10 + i * (GATE.h / 7);
+      ctx.beginPath();
+      ctx.moveTo(bx - 30, y);
+      ctx.lineTo(bx + 30, y);
+      ctx.stroke();
+    }
+
+    ctx.save();
+    ctx.translate(bx + 2, GATE.y);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = open ? "rgba(230, 240, 190, 0.85)" : "rgba(150, 160, 140, 0.35)";
+    ctx.font = "bold 11px 'Courier New', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(open ? "GATE OPEN" : "GATE SEALED", 0, 4);
+    ctx.restore();
+  }
+
+  function drawStones() {
+    STONES.forEach(function (s) {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.tilt);
+      ctx.fillStyle = "rgba(0,0,0,0.5)";
+      ctx.beginPath();
+      ctx.ellipse(0, 4, s.w * 0.8, 5, 0, 0, 6.29);
+      ctx.fill();
+      ctx.fillStyle = "#4b5347";
+      ctx.beginPath();
+      ctx.moveTo(-s.w / 2, 2);
+      ctx.lineTo(-s.w / 2, -s.h + 8);
+      ctx.quadraticCurveTo(0, -s.h - 6, s.w / 2, -s.h + 8);
+      ctx.lineTo(s.w / 2, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "rgba(20, 26, 20, 0.9)";
+      ctx.fillRect(-s.w * 0.22, -s.h + 10, s.w * 0.44, 3);
+      ctx.restore();
+    });
+  }
+
+  function drawLanterns(t) {
+    lanterns.forEach(function (l) {
+      if (l.taken) return;
+      var pulse = 0.75 + Math.sin(t * 3 + l.phase) * 0.25;
+      var g = ctx.createRadialGradient(l.x, l.y, 4, l.x, l.y, 72);
+      g.addColorStop(0, "rgba(190, 255, 120, " + (0.4 * pulse) + ")");
+      g.addColorStop(1, "rgba(190, 255, 120, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(l.x, l.y, 72, 0, 6.29);
+      ctx.fill();
+
+      ctx.fillStyle = "#2b3524";
+      ctx.fillRect(l.x - 8, l.y - 12, 16, 22);
+      ctx.fillStyle = "rgba(205, 255, 140, " + (0.7 + pulse * 0.3) + ")";
+      ctx.fillRect(l.x - 5, l.y - 9, 10, 14);
+      ctx.strokeStyle = "#3c4a30";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(l.x, l.y - 15, 5, Math.PI, 0);
+      ctx.stroke();
+    });
+  }
+
+  function drawZombie(z, t) {
+    var sway = Math.sin(t * 5 + z.phase) * 2;
+    ctx.save();
+    ctx.translate(z.x, z.y + sway);
+
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.beginPath();
+    ctx.ellipse(0, z.r * 0.85, z.r * 0.95, z.r * 0.4, 0, 0, 6.29);
+    ctx.fill();
+
+    var body = ctx.createRadialGradient(-z.r * 0.3, -z.r * 0.4, 2, 0, 0, z.r * 1.4);
+    if (z.tall) {
+      body.addColorStop(0, "#8f9e79");
+      body.addColorStop(1, "#37402c");
+    } else {
+      body.addColorStop(0, "#a08f6d");
+      body.addColorStop(1, "#463a26");
+    }
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, z.r, z.r * (z.tall ? 1.25 : 1), 0, 0, 6.29);
+    ctx.fill();
+
+    if (z.hit > 0) {
+      ctx.strokeStyle = "rgba(255, 90, 90, 0.9)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, z.r + 4, z.r + 4, 0, 0, 6.29);
+      ctx.stroke();
+    }
+
+    /* eyes */
+    ctx.fillStyle = "#ff5a3c";
+    ctx.shadowColor = "#ff2b3d";
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(-z.r * 0.34, -z.r * 0.2, 2.4, 0, 6.29);
+    ctx.arc(z.r * 0.34, -z.r * 0.2, 2.4, 0, 6.29);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    /* arms */
+    ctx.strokeStyle = "#4d5a3d";
+    ctx.lineWidth = z.tall ? 5 : 4;
+    ctx.beginPath();
+    ctx.moveTo(-z.r * 0.7, -2);
+    ctx.lineTo(-z.r * 1.5, 6 + sway);
+    ctx.moveTo(z.r * 0.7, -2);
+    ctx.lineTo(z.r * 1.5, 6 - sway);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawPlayer(t) {
+    var p = player;
+    var blink = p.inv > 0 && Math.floor(t * 12) % 2 === 0;
+    if (blink) return;
+
+    /* torch cone */
+    var cone = ctx.createRadialGradient(p.x, p.y, 20, p.x, p.y, 300);
+    cone.addColorStop(0, "rgba(255, 245, 205, 0.16)");
+    cone.addColorStop(0.55, "rgba(255, 240, 190, 0.07)");
+    cone.addColorStop(1, "rgba(255, 235, 180, 0)");
+    ctx.fillStyle = cone;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.arc(p.x, p.y, 300, p.angle - 0.46, p.angle + 0.46);
+    ctx.closePath();
+    ctx.fill();
+
+    /* body */
+    ctx.fillStyle = "rgba(0,0,0,0.6)";
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y + p.r * 0.8, p.r, p.r * 0.45, 0, 0, 6.29);
+    ctx.fill();
+
+    var b = ctx.createRadialGradient(p.x - 4, p.y - 5, 2, p.x, p.y, p.r * 1.5);
+    b.addColorStop(0, "#dbe0c6");
+    b.addColorStop(1, "#6d7a5c");
+    ctx.fillStyle = b;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, 6.29);
+    ctx.fill();
+
+    /* the last lantern in your hand */
+    var lx = p.x + Math.cos(p.angle) * 15;
+    var ly = p.y + Math.sin(p.angle) * 15;
+    ctx.fillStyle = "rgba(190, 255, 120, 0.95)";
+    ctx.shadowColor = "#b9ff6a";
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(lx, ly, 3.6, 0, 6.29);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  function drawParticles() {
+    parts.forEach(function (p) {
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life / p.max));
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, 6.29);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function drawDarkness(t) {
+    dctx.globalCompositeOperation = "source-over";
+    dctx.clearRect(0, 0, W, H);
+    dctx.fillStyle = "rgba(2, 3, 7, 0.86)";
+    dctx.fillRect(0, 0, W, H);
+
+    dctx.globalCompositeOperation = "destination-out";
+
+    /* player light */
+    var pg = dctx.createRadialGradient(player.x, player.y, 10, player.x, player.y, 175);
+    pg.addColorStop(0, "rgba(0,0,0,0.96)");
+    pg.addColorStop(1, "rgba(0,0,0,0)");
+    dctx.fillStyle = pg;
+    dctx.beginPath();
+    dctx.arc(player.x, player.y, 175, 0, 6.29);
+    dctx.fill();
+
+    /* torch cone cut */
+    var cg = dctx.createRadialGradient(player.x, player.y, 12, player.x, player.y, 300);
+    cg.addColorStop(0, "rgba(0,0,0,0.8)");
+    cg.addColorStop(1, "rgba(0,0,0,0)");
+    dctx.fillStyle = cg;
+    dctx.beginPath();
+    dctx.moveTo(player.x, player.y);
+    dctx.arc(player.x, player.y, 300, player.angle - 0.46, player.angle + 0.46);
+    dctx.closePath();
+    dctx.fill();
+
+    /* lantern lights */
+    lanterns.forEach(function (l) {
+      if (l.taken) return;
+      var pulse = 0.75 + Math.sin(t * 3 + l.phase) * 0.2;
+      var g = dctx.createRadialGradient(l.x, l.y, 5, l.x, l.y, 100);
+      g.addColorStop(0, "rgba(0,0,0," + pulse + ")");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      dctx.fillStyle = g;
+      dctx.beginPath();
+      dctx.arc(l.x, l.y, 100, 0, 6.29);
+      dctx.fill();
+    });
+
+    /* gate light */
+    if (picked >= 5) {
+      var gg = dctx.createRadialGradient(GATE.x, GATE.y, 10, GATE.x, GATE.y, 150);
+      gg.addColorStop(0, "rgba(0,0,0,0.85)");
+      gg.addColorStop(1, "rgba(0,0,0,0)");
+      dctx.fillStyle = gg;
+      dctx.beginPath();
+      dctx.arc(GATE.x, GATE.y, 150, 0, 6.29);
+      dctx.fill();
+    }
+
+    dctx.globalCompositeOperation = "source-over";
+    ctx.drawImage(dark, 0, 0);
+
+    /* vignette */
+    var v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.85);
+    v.addColorStop(0, "rgba(0,0,0,0)");
+    v.addColorStop(1, "rgba(0,0,0,0.75)");
+    ctx.fillStyle = v;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function draw(t) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var sx = 0;
+    var sy = 0;
+    if (shake > 0 && !reduce) {
+      sx = (Math.random() - 0.5) * 12 * shake;
+      sy = (Math.random() - 0.5) * 12 * shake;
+      ctx.translate(sx, sy);
+    }
+
+    drawGround();
+    drawGate();
+    drawStones();
+    drawLanterns(t);
+    zombies.forEach(function (z) { drawZombie(z, t); });
+    drawPlayer(t);
+    drawParticles();
+
+    if (state !== "menu") {
+      drawDarkness(t);
+    } else {
+      ctx.fillStyle = "rgba(2, 3, 7, 0.45)";
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  /* ================= loop ================= */
+
+  function loop(ts) {
+    var dt = Math.min(0.045, (ts - lastTime) / 1000 || 0);
+    lastTime = ts;
+
+    if (state === "playing") {
+      update(dt);
+      updateHud();
+    }
+
+    draw(ts / 1000);
+    requestAnimationFrame(loop);
+  }
+
+  /* ================= input ================= */
+
+  window.addEventListener("keydown", function (e) {
+    keys[e.key] = true;
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].indexOf(e.key) !== -1) {
+      e.preventDefault();
+    }
+    if (e.key === "Enter" && (state === "dead" || state === "won")) startGame();
   });
 
-  scare.addEventListener("click", close);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") close();
+  window.addEventListener("keyup", function (e) {
+    keys[e.key] = false;
   });
+
+  function setPointer(e) {
+    var rect = canvas.getBoundingClientRect();
+    pointer.x = (e.clientX - rect.left) * (W / rect.width);
+    pointer.y = (e.clientY - rect.top) * (H / rect.height);
+  }
+
+  canvas.addEventListener("pointerdown", function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    pointer.active = true;
+    setPointer(e);
+  });
+
+  canvas.addEventListener("pointermove", function (e) {
+    if (pointer.active) setPointer(e);
+  });
+
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+    canvas.addEventListener(ev, function () { pointer.active = false; });
+  });
+
+  panelBtn.addEventListener("click", startGame);
+  scareEl.addEventListener("click", function () { scareEl.classList.remove("on"); });
+
+  /* language switch */
+  var enStory = document.querySelector(".story-en");
+  var soStory = document.querySelector(".story-so");
+  var bEn = document.getElementById("btn-en");
+  var bSo = document.getElementById("btn-so");
+
+  function setLang(lang) {
+    var isEn = lang === "en";
+    enStory.hidden = !isEn;
+    soStory.hidden = isEn;
+    bEn.setAttribute("aria-pressed", String(isEn));
+    bSo.setAttribute("aria-pressed", String(!isEn));
+    document.documentElement.lang = lang;
+    document.getElementById("story-title").textContent = isEn ? "The story so far" : "Sheekada ilaa hadda";
+  }
+
+  bEn.addEventListener("click", function () { setLang("en"); });
+  bSo.addEventListener("click", function () { setLang("so"); });
+
+  /* ================= boot ================= */
+
+  reset();
+  updateHud();
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
